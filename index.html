@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joshiji Namkeen · Sample farsan shop website by Karan Joshi</title>
+<meta name="description" content="A sample website for a fictional Gujarati farsan shop, designed and built by Karan Joshi.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/kachori.svg">
+<meta name="theme-color" content="#8a2f18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8efe0;
+  --bg-soft:#fdf8ef;
+  --card:#fffaf1;
+  --surface:#fff;
+  --surface-strong:#fff7ea;
+  --line:rgba(123,61,22,.12);
+  --line-strong:rgba(123,61,22,.2);
+  --text:#26140c;
+  --muted:#6f513d;
+  --muted-soft:#8a6b56;
+  --brand:#b5471c;
+  --brand-deep:#8a2f18;
+  --brand-soft:#d56d35;
+  --gold:#cf9b2b;
+  --gold-soft:#f4d28a;
+  --olive:#617244;
+  --shadow:0 24px 60px rgba(60,26,11,.12);
+  --shadow-soft:0 18px 36px rgba(60,26,11,.08);
+  --radius-xl:32px;
+  --radius-lg:24px;
+  --radius-md:18px;
+  --radius-sm:14px;
+  --max:1180px;
+}
+
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:"Manrope",sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(213,109,53,.08), transparent 24%),
+    radial-gradient(circle at 85% 12%, rgba(207,155,43,.1), transparent 26%),
+    linear-gradient(180deg, #fbf4e7 0%, #f6ecdd 45%, #f9f2e7 100%);
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='rgba(181,71,28,0.05)' stroke-width='1'%3E%3Cpath d='M30 116c36-54 144-54 180 0'/%3E%3Cpath d='M42 144c28-40 128-40 156 0'/%3E%3Ccircle cx='120' cy='120' r='92'/%3E%3C/g%3E%3C/svg%3E");
+  opacity:.4;
+  pointer-events:none;
+  z-index:-2;
+}
+
+img{
+  max-width:100%;
+  display:block;
+}
+
+a{
+  color:inherit;
+}
+
+.shell{
+  width:min(var(--max), calc(100% - 32px));
+  margin:0 auto;
+}
+
+.topbar{
+  position:relative;
+  z-index:20;
+  border-bottom:1px solid rgba(138,47,24,.08);
+  background:rgba(255,248,236,.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+
+.topbar-inner{
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  font-size:.84rem;
+  color:var(--muted);
+}
+
+.topbar-inner strong{
+  color:var(--brand-deep);
+}
+
+.topbar-links{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.topbar-links a{
+  text-decoration:none;
+}
+
+.site-nav{
+  position:sticky;
+  top:0;
+  z-index:30;
+  transition:background .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.site-nav.scrolled{
+  background:rgba(255,248,236,.9);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:0 10px 30px rgba(60,26,11,.08);
+  border-bottom:1px solid rgba(138,47,24,.08);
+}
+
+.nav-inner{
+  min-height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  text-decoration:none;
+}
+
+.brand-mark{
+  width:50px;
+  height:50px;
+  border-radius:16px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.18), transparent 55%),
+    linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+  box-shadow:0 12px 28px rgba(138,47,24,.22);
+  display:grid;
+  place-items:center;
+  color:#fff8ec;
+  font-family:"Cormorant Garamond",serif;
+  font-size:1.7rem;
+  font-weight:700;
+}
+
+.brand-copy{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+.brand-copy strong{
+  font-family:"Cormorant Garamond",serif;
+  font-size:1.6rem;
+  line-height:1;
+  color:var(--brand-deep);
+}
+
+.brand-copy span{
+  font-size:.73rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--brand);
+  font-weight:700;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:26px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:var(--muted);
+  font-size:.9rem;
+  font-weight:700;
+  position:relative;
+}
+
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:100%;
+  height:2px;
+  transform:scaleX(0);
+  transform-origin:left;
+  background:linear-gradient(90deg, var(--brand), var(--gold));
+  transition:transform .25s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after{
+  transform:scaleX(1);
+}
+
+.nav-cta,
+.btn-primary,
+.btn-secondary,
+.btn-outline{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  border:none;
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+}
+
+.nav-cta{
+  padding:13px 22px;
+  border-radius:999px;
+  background:linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+  color:#fff;
+  box-shadow:0 14px 28px rgba(138,47,24,.18);
+  font-size:.88rem;
+  font-weight:800;
+}
+
+.btn-primary{
+  padding:15px 26px;
+  border-radius:999px;
+  background:linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+  color:#fff;
+  box-shadow:0 18px 36px rgba(138,47,24,.2);
+  font-weight:800;
+}
+
+.btn-secondary{
+  padding:15px 26px;
+  border-radius:999px;
+  background:rgba(255,255,255,.76);
+  color:var(--brand-deep);
+  border:1px solid rgba(138,47,24,.12);
+  box-shadow:var(--shadow-soft);
+  font-weight:800;
+}
+
+.btn-outline{
+  padding:15px 26px;
+  border-radius:999px;
+  background:transparent;
+  color:var(--text);
+  border:1.5px solid rgba(38,20,12,.14);
+  font-weight:800;
+}
+
+.nav-cta:hover,
+.btn-primary:hover,
+.btn-secondary:hover,
+.btn-outline:hover{
+  transform:translateY(-2px);
+}
+
+.menu-toggle{
+  display:none;
+  width:48px;
+  height:48px;
+  border-radius:999px;
+  border:1px solid rgba(138,47,24,.14);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.78), rgba(255,244,224,.94)),
+    #fff7ea;
+  padding:0 13px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  box-shadow:0 12px 26px rgba(60,26,11,.1);
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.menu-toggle:hover{
+  transform:translateY(-1px);
+  box-shadow:0 16px 30px rgba(60,26,11,.14);
+}
+
+.menu-toggle span{
+  display:block;
+  width:19px;
+  height:2px;
+  background:var(--brand-deep);
+  border-radius:999px;
+  transition:transform .25s ease, width .25s ease, opacity .25s ease;
+}
+
+.menu-toggle span + span{
+  margin-top:0;
+}
+
+.menu-toggle span:nth-child(2){
+  width:13px;
+  align-self:flex-end;
+  margin-right:2px;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1){
+  transform:translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2){
+  opacity:0;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(3){
+  transform:translateY(-7px) rotate(-45deg);
+}
+
+.mobile-menu{
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:
+    linear-gradient(180deg, rgba(255,250,241,.97), rgba(248,239,224,.96)),
+    var(--bg);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  display:none;
+  overflow-y:auto;
+  padding:96px 20px 30px;
+}
+
+.mobile-menu.open{
+  display:block;
+}
+
+.mobile-menu nav{
+  display:grid;
+  gap:10px;
+  max-width:420px;
+  margin:0 auto;
+}
+
+.mobile-menu a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:56px;
+  padding:0 18px;
+  border-radius:18px;
+  border:1px solid rgba(138,47,24,.1);
+  background:rgba(255,255,255,.58);
+  box-shadow:0 10px 24px rgba(60,26,11,.06);
+  font-family:"Manrope",sans-serif;
+  font-size:.95rem;
+  font-weight:800;
+  letter-spacing:.02em;
+  text-decoration:none;
+  color:var(--brand-deep);
+}
+
+.mobile-menu a::after{
+  content:"→";
+  font-size:1rem;
+  color:var(--gold);
+}
+
+.mobile-menu a:last-child{
+  margin-top:8px;
+  background:linear-gradient(135deg, var(--brand), var(--brand-deep));
+  border-color:rgba(138,47,24,.2);
+  color:#fff;
+}
+
+.mobile-menu a:last-child::after{
+  color:#fff4d1;
+}
+
+.mobile-close{
+  position:absolute;
+  top:24px;
+  right:24px;
+  width:48px;
+  height:48px;
+  border-radius:999px;
+  border:1px solid rgba(138,47,24,.14);
+  background:linear-gradient(145deg, rgba(255,255,255,.86), rgba(255,244,224,.98));
+  color:var(--brand-deep);
+  font-size:1.45rem;
+  cursor:pointer;
+  box-shadow:0 12px 26px rgba(60,26,11,.1);
+}
+
+main{
+  position:relative;
+}
+
+section{
+  padding:92px 0;
+}
+
+.hero{
+  padding:52px 0 88px;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0, 1.05fr) minmax(0, .95fr);
+  gap:40px;
+  align-items:center;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 16px;
+  border-radius:999px;
+  background:rgba(181,71,28,.1);
+  border:1px solid rgba(181,71,28,.14);
+  color:var(--brand-deep);
+  font-size:.8rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.eyebrow::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:999px;
+  background:var(--gold);
+  box-shadow:0 0 0 6px rgba(207,155,43,.14);
+}
+
+.hero-copy h1{
+  margin:20px 0 18px;
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(3.2rem, 7vw, 5.8rem);
+  line-height:.94;
+  letter-spacing:0;
+  color:var(--text);
+}
+
+.hero-copy h1 .accent{
+  color:var(--brand-deep);
+}
+
+.hero-copy p{
+  margin:0 0 28px;
+  max-width:620px;
+  font-size:1.05rem;
+  line-height:1.82;
+  color:var(--muted);
+}
+
+.hero-copy p strong{
+  color:var(--brand-deep);
+}
+
+.hero-copy p .guj{
+  font-family:"Cormorant Garamond",serif;
+  font-size:1.18rem;
+  color:var(--brand);
+  letter-spacing:.01em;
+}
+
+.hero-actions{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.hero-quick-gallery{
+  display:grid;
+  grid-template-columns:1.2fr .9fr .9fr;
+  gap:10px;
+  margin-top:22px;
+  max-width:560px;
+}
+
+.quick-tile{
+  position:relative;
+  overflow:hidden;
+  min-height:112px;
+  border-radius:20px;
+  border:1px solid rgba(138,47,24,.1);
+  background:#fff;
+  box-shadow:var(--shadow-soft);
+}
+
+.quick-tile img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.quick-tile span{
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:10px;
+  padding:7px 9px;
+  border-radius:999px;
+  background:rgba(38,20,12,.72);
+  color:#fff8ec;
+  font-size:.68rem;
+  font-weight:800;
+  text-align:center;
+}
+
+.hero-points{
+  margin-top:30px;
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:14px;
+}
+
+.hero-point{
+  padding:18px;
+  border-radius:20px;
+  background:rgba(255,255,255,.66);
+  border:1px solid rgba(138,47,24,.1);
+  box-shadow:var(--shadow-soft);
+}
+
+.hero-point strong{
+  display:block;
+  margin-bottom:4px;
+  font-size:.94rem;
+  color:var(--brand-deep);
+}
+
+.hero-point span{
+  font-size:.82rem;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+.hero-stage{
+  position:relative;
+  min-height:640px;
+}
+
+.hero-stage::before{
+  content:"";
+  position:absolute;
+  inset:4% 8% auto auto;
+  width:160px;
+  aspect-ratio:1;
+  border-radius:999px;
+  background:radial-gradient(circle, rgba(207,155,43,.4), rgba(207,155,43,0));
+  filter:blur(4px);
+}
+
+.hero-frame{
+  position:absolute;
+  inset:56px 0 40px 36px;
+  border-radius:36px;
+  overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,246,229,.82));
+  border:1px solid rgba(138,47,24,.1);
+  box-shadow:var(--shadow);
+}
+
+.hero-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.hero-card,
+.hero-proof,
+.hero-mini{
+  position:absolute;
+  border-radius:26px;
+  overflow:hidden;
+  border:1px solid rgba(138,47,24,.1);
+  box-shadow:var(--shadow);
+  background:#fff;
+}
+
+.hero-card{
+  left:0;
+  top:0;
+  width:min(82%, 420px);
+  aspect-ratio:1 / 1.16;
+  padding:12px;
+  animation:floatOne 7s ease-in-out infinite;
+}
+
+.hero-card img{
+  border-radius:20px;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.hero-card .caption{
+  position:absolute;
+  left:22px;
+  right:22px;
+  bottom:22px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+  padding:16px 18px;
+  border-radius:20px;
+  color:#fff;
+  background:linear-gradient(180deg, rgba(38,20,12,.08), rgba(38,20,12,.82));
+}
+
+.caption strong{
+  display:block;
+  font-size:1.02rem;
+}
+
+.caption span{
+  display:block;
+  margin-top:4px;
+  font-size:.78rem;
+  color:rgba(255,255,255,.75);
+}
+
+.hero-proof{
+  right:0;
+  top:76px;
+  width:min(42%, 230px);
+  transform:rotate(6deg);
+  animation:floatTwo 8s ease-in-out infinite;
+}
+
+.hero-proof img{
+  width:100%;
+  aspect-ratio:4 / 5;
+  object-fit:cover;
+}
+
+.proof-tag{
+  position:absolute;
+  left:14px;
+  top:14px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(255,248,236,.9);
+  color:var(--brand-deep);
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.hero-mini{
+  right:26px;
+  bottom:0;
+  width:min(46%, 250px);
+  animation:floatThree 7.2s ease-in-out infinite;
+}
+
+.hero-mini img{
+  width:100%;
+  aspect-ratio:1 / .92;
+  object-fit:cover;
+}
+
+.mini-copy{
+  padding:16px 18px 18px;
+}
+
+.mini-copy strong{
+  display:block;
+  margin-bottom:6px;
+  font-size:.98rem;
+  color:var(--brand-deep);
+}
+
+.mini-copy span{
+  font-size:.8rem;
+  line-height:1.58;
+  color:var(--muted);
+}
+
+@keyframes floatOne{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+@keyframes floatTwo{
+  0%,100%{transform:rotate(6deg) translateY(0)}
+  50%{transform:rotate(4deg) translateY(-10px)}
+}
+
+@keyframes floatThree{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  margin-bottom:34px;
+}
+
+.section-copy{
+  max-width:680px;
+}
+
+.section-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  font-size:.78rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-weight:800;
+  color:var(--brand);
+}
+
+.section-kicker::before{
+  content:"";
+  width:34px;
+  height:2px;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--brand), var(--gold));
+}
+
+.section-copy h2{
+  margin:14px 0 0;
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(2.3rem, 4vw, 3.8rem);
+  line-height:.98;
+}
+
+.section-copy p{
+  margin:16px 0 0;
+  font-size:1rem;
+  line-height:1.82;
+  color:var(--muted);
+}
+
+.story-grid{
+  display:grid;
+  grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr);
+  gap:32px;
+  align-items:stretch;
+}
+
+.story-visual{
+  position:relative;
+  min-height:520px;
+  border-radius:var(--radius-xl);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.92), rgba(255,245,227,.82)),
+    var(--card);
+  border:1px solid rgba(138,47,24,.1);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+
+.story-main,
+.story-sub{
+  position:absolute;
+  overflow:hidden;
+  border-radius:24px;
+  border:1px solid rgba(138,47,24,.1);
+  box-shadow:var(--shadow-soft);
+}
+
+.story-main{
+  inset:28px 140px 110px 28px;
+}
+
+.story-main img,
+.story-sub img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.story-sub{
+  right:28px;
+  bottom:28px;
+  width:220px;
+  height:220px;
+}
+
+.story-stamp{
+  position:absolute;
+  right:30px;
+  top:30px;
+  width:118px;
+  aspect-ratio:1;
+  border-radius:999px;
+  background:linear-gradient(135deg, var(--gold), #b57b12);
+  color:#fff7ea;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:16px;
+  box-shadow:0 18px 34px rgba(149,98,18,.24);
+}
+
+.story-stamp strong{
+  display:block;
+  font-family:"Cormorant Garamond",serif;
+  font-size:2rem;
+  line-height:1;
+}
+
+.story-stamp span{
+  display:block;
+  margin-top:4px;
+  font-size:.72rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-weight:800;
+}
+
+.story-card{
+  height:100%;
+  padding:34px;
+  border-radius:var(--radius-xl);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,247,234,.92)),
+    var(--surface);
+  border:1px solid rgba(138,47,24,.1);
+  box-shadow:var(--shadow);
+}
+
+.story-card p{
+  margin:0 0 18px;
+  font-size:1rem;
+  line-height:1.82;
+  color:var(--muted);
+}
+
+.story-card strong{
+  color:var(--brand-deep);
+}
+
+.note{
+  margin-top:18px;
+  padding:16px 18px;
+  border-radius:18px;
+  background:rgba(181,71,28,.08);
+  border:1px solid rgba(181,71,28,.12);
+  color:var(--brand-deep);
+  font-size:.9rem;
+  line-height:1.7;
+}
+
+.origin-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:16px;
+  margin-top:24px;
+}
+
+.origin-item{
+  padding:18px;
+  border-radius:20px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(138,47,24,.08);
+}
+
+.origin-item strong{
+  display:block;
+  margin-bottom:6px;
+  color:var(--brand-deep);
+  font-size:.94rem;
+}
+
+.origin-item span{
+  font-size:.82rem;
+  line-height:1.62;
+  color:var(--muted);
+}
+
+.favorites{
+  background:linear-gradient(180deg, rgba(255,250,243,.56), rgba(255,248,240,.92));
+}
+
+.fav-grid{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:18px;
+}
+
+.fav-card{
+  position:relative;
+  overflow:hidden;
+  border-radius:26px;
+  background:var(--surface);
+  border:1px solid rgba(138,47,24,.1);
+  box-shadow:var(--shadow-soft);
+  transition:transform .28s ease, box-shadow .28s ease;
+}
+
+.fav-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow);
+}
+
+.fav-media{
+  position:relative;
+  aspect-ratio:1 / 1.08;
+  overflow:hidden;
+}
+
+.fav-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .45s ease;
+}
+
+.fav-card:hover .fav-media img{
+  transform:scale(1.04);
+}
+
+.fav-badge{
+  position:absolute;
+  top:16px;
+  left:16px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(38,20,12,.74);
+  color:#fff;
+  font-size:.7rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.fav-body{
+  padding:20px;
+}
+
+.fav-body h3{
+  margin:0 0 8px;
+  font-family:"Cormorant Garamond",serif;
+  font-size:1.45rem;
+  line-height:1;
+}
+
+.fav-body p{
+  margin:0;
+  font-size:.9rem;
+  line-height:1.7;
+  color:var(--muted);
+}
+
+.menu-panel-visual{
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:1.72 / 1;
+  margin:-8px -6px 20px;
+  border-radius:22px;
+  border:1px solid rgba(138,47,24,.08);
+  background:#fff;
+}
+
+.menu-panel-visual img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.menu-panel-visual span{
+  position:absolute;
+  left:14px;
+  bottom:14px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(255,248,236,.9);
+  color:var(--brand-deep);
+  font-size:.7rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.menu-board{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:18px;
+}
+
+.menu-panel{
+  padding:26px 24px;
+  border-radius:28px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,247,234,.94)),
+    var(--surface);
+  border:1px solid rgba(138,47,24,.1);
+  box-shadow:var(--shadow-soft);
+}
+
+.menu-panel h3{
+  margin:0;
+  font-family:"Cormorant Garamond",serif;
+  font-size:2rem;
+  color:var(--brand-deep);
+}
+
+.panel-sub{
+  margin:10px 0 18px;
+  font-size:.82rem;
+  line-height:1.65;
+  color:var(--muted);
+}
+
+.menu-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+
+.menu-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  font-size:.94rem;
+  line-height:1.58;
+  color:var(--text);
+}
+
+.menu-list li::before{
+  content:"";
+  width:8px;
+  height:8px;
+  margin-top:.5em;
+  border-radius:999px;
+  flex:0 0 auto;
+  background:linear-gradient(135deg, var(--brand), var(--gold));
+  box-shadow:0 0 0 6px rgba(181,71,28,.08);
+}
+
+.menu-note{
+  margin-top:18px;
+  padding-top:18px;
+  border-top:1px dashed rgba(138,47,24,.16);
+  font-size:.84rem;
+  line-height:1.7;
+  color:var(--muted);
+}
+
+.sunday{
+  background:linear-gradient(180deg, rgba(138,47,24,.96), rgba(84,26,14,.98));
+  color:#fff6ea;
+}
+
+.sunday .section-kicker,
+.sunday .section-copy p{
+  color:rgba(255,246,234,.76);
+}
+
+.sunday .section-kicker::before{
+  background:linear-gradient(90deg, var(--gold-soft), #fff0c2);
+}
+
+.sunday .section-copy h2{
+  color:#fff6ea;
+}
+
+.sunday-wrap{
+  display:grid;
+  grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr);
+  gap:28px;
+  align-items:start;
+}
+
+.sunday-card{
+  padding:28px;
+  border-radius:30px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 20px 50px rgba(0,0,0,.18);
+}
+
+.special-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:14px;
+  margin-top:24px;
+}
+
+.special-item{
+  padding:18px;
+  border-radius:18px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.special-item strong{
+  display:block;
+  margin-bottom:6px;
+  color:#fff;
+  font-size:.98rem;
+}
+
+.special-item span{
+  display:block;
+  font-size:.82rem;
+  line-height:1.62;
+  color:rgba(255,246,234,.72);
+}
+
+.sunday-note,
+.season-note{
+  margin-top:18px;
+  padding:16px 18px;
+  border-radius:18px;
+  font-size:.9rem;
+  line-height:1.72;
+}
+
+.sunday-note{
+  background:rgba(207,155,43,.15);
+  border:1px solid rgba(207,155,43,.2);
+  color:#fff4d1;
+}
+
+.season-note{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.08);
+  color:rgba(255,246,234,.78);
+}
+
+.proof-panel{
+  padding:22px;
+  border-radius:30px;
+  background:rgba(255,250,244,.08);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 20px 50px rgba(0,0,0,.2);
+}
+
+.proof-panel img{
+  width:100%;
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 16px 36px rgba(0,0,0,.18);
+}
+
+.proof-copy{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:16px;
+}
+
+.proof-copy strong{
+  display:block;
+  font-size:1.1rem;
+  color:#fff;
+}
+
+.proof-copy span{
+  display:block;
+  margin-top:4px;
+  font-size:.85rem;
+  color:rgba(255,246,234,.72);
+}
+
+.proof-pill{
+  flex:0 0 auto;
+  padding:10px 14px;
+  border-radius:999px;
+  background:rgba(207,155,43,.18);
+  border:1px solid rgba(207,155,43,.22);
+  color:#fff4d1;
+  font-size:.74rem;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:minmax(0, .98fr) minmax(0, 1.02fr);
+  gap:26px;
+  align-items:stretch;
+}
+
+.contact-card,
+.cta-card{
+  padding:30px;
+  border-radius:30px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,247,234,.92)),
+    var(--surface);
+  border:1px solid rgba(138,47,24,.1);
+  box-shadow:var(--shadow-soft);
+}
+
+.detail-list{
+  display:grid;
+  gap:14px;
+  margin:22px 0 28px;
+}
+
+.detail{
+  display:grid;
+  grid-template-columns:52px 1fr;
+  gap:14px;
+  align-items:flex-start;
+  padding:16px;
+  border-radius:20px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(138,47,24,.08);
+}
+
+.detail-icon{
+  width:52px;
+  height:52px;
+  border-radius:16px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+  color:#fff;
+  font-size:1.15rem;
+  font-weight:800;
+  box-shadow:0 12px 24px rgba(138,47,24,.18);
+}
+
+.detail h3{
+  margin:0 0 4px;
+  font-size:.84rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--brand);
+}
+
+.detail p,
+.detail a{
+  margin:0;
+  font-size:.96rem;
+  line-height:1.7;
+  color:var(--text);
+  text-decoration:none;
+}
+
+.cta-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:22px;
+}
+
+.cta-card h3{
+  margin:0;
+  font-family:"Cormorant Garamond",serif;
+  font-size:2.2rem;
+  line-height:1;
+  color:var(--brand-deep);
+}
+
+.cta-card p{
+  margin:10px 0 0;
+  font-size:1rem;
+  line-height:1.78;
+  color:var(--muted);
+}
+
+.cta-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+
+.cta-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  font-size:.92rem;
+  line-height:1.68;
+  color:var(--text);
+}
+
+.cta-list li::before{
+  content:"";
+  width:9px;
+  height:9px;
+  margin-top:.45em;
+  border-radius:999px;
+  flex:0 0 auto;
+  background:var(--gold);
+  box-shadow:0 0 0 6px rgba(207,155,43,.14);
+}
+
+.cta-actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+footer{
+  padding:28px 0 44px;
+}
+
+.footer-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:18px 22px;
+  border-radius:24px;
+  background:rgba(38,20,12,.94);
+  color:rgba(255,246,234,.76);
+  box-shadow:var(--shadow-soft);
+}
+
+.footer-card strong{
+  color:#fff;
+}
+
+.footer-card a{
+  color:#fff4d1;
+  text-decoration:none;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .75s ease, transform .75s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.delay-1{transition-delay:.08s}
+.delay-2{transition-delay:.16s}
+.delay-3{transition-delay:.24s}
+.delay-4{transition-delay:.32s}
+
+@media (max-width:1080px){
+  .hero-grid,
+  .story-grid,
+  .sunday-wrap,
+  .contact-grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero-stage{
+    min-height:560px;
+  }
+
+  .fav-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+  }
+
+  .menu-board{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width:820px){
+  .topbar-inner{
+    padding:10px 0;
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .nav-links,
+  .nav-cta{
+    display:none;
+  }
+
+  .menu-toggle{
+    display:flex;
+  }
+
+  .hero{
+    padding:18px 0 68px;
+  }
+
+  .hero-grid{
+    gap:22px;
+  }
+
+  .hero-stage{
+    order:-1;
+    min-height:420px;
+  }
+
+  .hero .reveal{
+    opacity:1;
+    transform:none;
+  }
+
+  .hero-points,
+  .origin-grid,
+  .special-grid{
+    grid-template-columns:1fr;
+  }
+
+  .section-head{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .story-visual{
+    min-height:440px;
+  }
+
+  .story-main{
+    inset:22px 100px 100px 22px;
+  }
+
+  .story-sub{
+    right:22px;
+    bottom:22px;
+    width:170px;
+    height:170px;
+  }
+}
+
+@media (max-width:640px){
+  .shell{
+    width:min(var(--max), calc(100% - 24px));
+  }
+
+  section{
+    padding:58px 0;
+  }
+
+  .nav-inner{
+    min-height:66px;
+  }
+
+  .topbar-inner{
+    gap:6px;
+    font-size:.75rem;
+  }
+
+  .topbar-links{
+    gap:10px;
+  }
+
+  .topbar-links span{
+    display:none;
+  }
+
+  .brand-copy strong{
+    font-size:1.38rem;
+  }
+
+  .hero-copy h1{
+    margin-top:14px;
+    font-size:clamp(2.16rem, 11vw, 3.05rem);
+    line-height:1.02;
+  }
+
+  .hero-copy p{
+    font-size:.94rem;
+    line-height:1.68;
+    margin-bottom:20px;
+  }
+
+  .eyebrow{
+    padding:8px 12px;
+    font-size:.68rem;
+    letter-spacing:.05em;
+  }
+
+  .hero-actions,
+  .cta-actions{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-outline{
+    min-height:48px;
+    padding:13px 18px;
+    font-size:.92rem;
+  }
+
+  .hero-stage{
+    min-height:365px;
+    margin:4px 0 2px;
+  }
+
+  .hero-frame{
+    inset:58px 0 24px 0;
+    border-radius:26px;
+  }
+
+  .hero-card{
+    width:min(72%, 270px);
+    border-radius:22px;
+    padding:9px;
+  }
+
+  .hero-card .caption{
+    left:15px;
+    right:15px;
+    bottom:15px;
+    padding:11px 12px;
+    border-radius:15px;
+  }
+
+  .caption strong{
+    font-size:.86rem;
+  }
+
+  .caption span{
+    display:none;
+  }
+
+  .hero-proof{
+    width:min(40%, 136px);
+    top:46px;
+    border-radius:18px;
+  }
+
+  .hero-mini{
+    width:min(48%, 158px);
+    right:4px;
+    border-radius:18px;
+  }
+
+  .mini-copy{
+    padding:10px 12px 12px;
+  }
+
+  .mini-copy strong{
+    font-size:.82rem;
+  }
+
+  .mini-copy span{
+    display:none;
+  }
+
+  .hero-quick-gallery{
+    grid-template-columns:1fr 1fr 1fr;
+    gap:8px;
+    margin-top:18px;
+  }
+
+  .quick-tile{
+    min-height:86px;
+    border-radius:16px;
+  }
+
+  .quick-tile span{
+    left:7px;
+    right:7px;
+    bottom:7px;
+    padding:6px 7px;
+    font-size:.6rem;
+  }
+
+  .section-copy h2{
+    font-size:clamp(1.9rem, 10vw, 2.55rem);
+    line-height:1.06;
+  }
+
+  .section-copy p{
+    font-size:.94rem;
+    line-height:1.68;
+  }
+
+  .story-card p,
+  .cta-card p{
+    font-size:.94rem;
+    line-height:1.68;
+  }
+
+  .menu-panel{
+    padding:22px 18px;
+    border-radius:24px;
+  }
+
+  .menu-panel h3{
+    font-size:1.75rem;
+  }
+
+  .menu-panel-visual{
+    margin:-4px 0 18px;
+    border-radius:18px;
+  }
+
+  .proof-copy{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .sunday-card,
+  .proof-panel{
+    padding:18px;
+    border-radius:24px;
+  }
+
+  .fav-grid{
+    grid-template-columns:1fr;
+  }
+
+  .footer-card{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+
+@media (max-width:430px){
+  .topbar-links{
+    gap:8px;
+  }
+
+  .brand{
+    gap:10px;
+  }
+
+  .brand-mark{
+    width:44px;
+    height:44px;
+    border-radius:14px;
+  }
+
+  .brand-copy strong{
+    font-size:1.2rem;
+  }
+
+  .brand-copy span{
+    font-size:.62rem;
+    letter-spacing:.08em;
+  }
+
+  .hero-stage{
+    min-height:338px;
+  }
+
+  .hero-card{
+    width:min(70%, 238px);
+  }
+
+  .hero-proof{
+    width:min(38%, 120px);
+  }
+
+  .hero-mini{
+    width:min(48%, 144px);
+  }
+
+  .story-visual{
+    min-height:360px;
+  }
+
+  .story-main{
+    inset:18px 78px 86px 18px;
+  }
+
+  .story-sub{
+    width:138px;
+    height:138px;
+    right:18px;
+    bottom:18px;
+  }
+
+  .story-stamp{
+    width:96px;
+    right:18px;
+    top:18px;
+  }
+
+  .story-card,
+  .contact-card,
+  .cta-card{
+    padding:24px 20px;
+  }
+
+  .detail{
+    grid-template-columns:44px 1fr;
+  }
+
+  .detail-icon{
+    width:44px;
+    height:44px;
+    border-radius:14px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{
+    scroll-behavior:auto;
+  }
+
+  *,
+  *::before,
+  *::after{
+    animation:none !important;
+    transition:none !important;
+  }
+
+  .reveal{
+    opacity:1;
+    transform:none;
+  }
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+<div class="shell topbar-inner">
+<div><strong>Sample website</strong> · A fictional shop, designed by Karan Joshi. Nothing is sold here.</div>
+<div class="topbar-links">
+<a href="tel:+918668797575">Call: +91 86687 97575</a>
+<a href="mailto:karanakdm@gmail.com">karanakdm@gmail.com</a>
+</div>
+</div>
+</div>
+<header class="site-nav" id="siteNav">
+<div class="shell nav-inner">
+<a class="brand" href="#top">
+<div class="brand-mark">J</div>
+<div class="brand-copy">
+<strong>Joshiji Namkeen</strong>
+<span>Sargasan · Gandhinagar</span>
+</div>
+</a>
+<ul class="nav-links">
+<li><a href="#story">Story</a></li>
+<li><a href="#favorites">Highlights</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#sunday">Sunday</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<a class="nav-cta" href="https://wa.me/918668797575?text=Hello%20Karan%2C%20I%20saw%20your%20Joshiji%20Namkeen%20sample%20website." target="_blank" rel="noreferrer">WhatsApp</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+<span></span>
+<span></span>
+<span></span>
+</button>
+</div>
+</header>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+<button class="mobile-close" id="mobileClose" aria-label="Close menu">×</button>
+<nav>
+<a href="#story">Story</a>
+<a href="#favorites">Highlights</a>
+<a href="#menu">Menu</a>
+<a href="#sunday">Sunday</a>
+<a href="#contact">Contact</a>
+<a href="https://wa.me/918668797575?text=Hello%20Karan%2C%20I%20saw%20your%20Joshiji%20Namkeen%20sample%20website." target="_blank" rel="noreferrer">WhatsApp</a>
+</nav>
+</div>
+<main id="top">
+<section class="hero">
+<div class="shell hero-grid">
+<div class="hero-copy">
+<div class="eyebrow reveal">Gujarati Snacks</div>
+<h1 class="reveal delay-1">Dry Kachori, <span class="accent">Gujarati Farsan</span> and Sunday Favourites</h1>
+<p class="reveal delay-2">
+<span class="guj">સ્વાદ જે યાદ રહી જાય...</span><br>
+Joshiji Namkeen is a sample farsan shop showing what a small food business can put online: <strong>masala dry kachori</strong>, chavanu, khakhra, farali items, sweets and Sunday batches.
+</p>
+<div class="hero-actions reveal delay-3">
+<a class="btn-primary" href="https://wa.me/918668797575?text=Hello%20Karan%2C%20I%20saw%20your%20Joshiji%20Namkeen%20sample%20website." target="_blank" rel="noreferrer">Message on WhatsApp</a>
+<a class="btn-secondary" href="#menu">See the Menu</a>
+<a class="btn-outline" href="tel:+918668797575">Call</a>
+</div>
+<div class="hero-quick-gallery reveal delay-4">
+<div class="quick-tile">
+<img src="images/samosa.svg" alt="Samosa illustration" loading="lazy">
+<span>Samosa</span>
+</div>
+<div class="quick-tile">
+<img src="images/wafers.svg" alt="Wafers illustration" loading="lazy">
+<span>Wafers</span>
+</div>
+<div class="quick-tile">
+<img src="images/sweet.svg" alt="Penda illustration" loading="lazy">
+<span>Sweets</span>
+</div>
+</div>
+<div class="hero-points">
+<div class="hero-point reveal delay-1">
+<strong>Menu at a glance</strong>
+<span>Items are grouped into farsan, khakhra and farali so they are quick to scan.</span>
+</div>
+<div class="hero-point reveal delay-2">
+<strong>One-tap contact</strong>
+<span>WhatsApp and call buttons stay within reach on every screen size.</span>
+</div>
+<div class="hero-point reveal delay-3">
+<strong>Sunday batches</strong>
+<span>Weekend-only items get their own section so regulars can find them.</span>
+</div>
+</div>
+</div>
+<div class="hero-stage reveal delay-2">
+<div class="hero-frame">
+<img src="images/chavanu.svg" alt="Chavanu mix illustration" loading="eager" fetchpriority="high">
+</div>
+<div class="hero-card">
+<img src="images/kachori.svg" alt="Dry kachori illustration" loading="eager">
+<div class="caption">
+<div>
+<strong>Masala Dry Kachori</strong>
+<span>The signature item, front and centre</span>
+</div>
+</div>
+</div>
+<div class="hero-proof">
+<img src="images/menu.svg" alt="Sample menu card" loading="lazy">
+</div>
+<div class="hero-mini">
+<img src="images/khakhra.svg" alt="Khakhra illustration" loading="lazy">
+<div class="mini-copy">
+<strong>Crisp Khakhra</strong>
+<span>Stacks of everyday flavours, made for tea time.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="story">
+<div class="shell">
+<div class="section-head">
+<div class="section-copy reveal">
+<div class="section-kicker">The Idea</div>
+<h2>A neighbourhood namkeen shop, online</h2>
+<p>A small food shop needs its menu, contact and location to be easy to find on a phone. This sample page does that in a single file.</p>
+</div>
+</div>
+<div class="story-grid">
+<div class="story-visual reveal delay-1">
+<div class="story-main">
+<img src="images/samosa.svg" alt="Samosas with chutney" loading="lazy">
+</div>
+<div class="story-sub">
+<img src="images/sweet.svg" alt="Sweets on a plate" loading="lazy">
+</div>
+<div class="story-stamp">
+<div>
+<strong>Demo</strong>
+<span>Shop</span>
+</div>
+</div>
+</div>
+<div class="story-card reveal delay-2">
+<p><strong>Joshiji Namkeen</strong> is imagined as a warm Gujarati snack shop with familiar farsan, khakhra, farali items, Sunday specials and festive orders.</p>
+<p>A visitor can see what is available, then message, call or open the area in Maps.</p>
+<div class="origin-grid">
+<div class="origin-item">
+<strong>Sargasan, Gandhinagar</strong>
+<span>The sample is set in this neighbourhood.</span>
+</div>
+<div class="origin-item">
+<strong>Original artwork</strong>
+<span>Every picture on this page is a drawing made for it.</span>
+</div>
+<div class="origin-item">
+<strong>Quick contact</strong>
+<span>WhatsApp and call buttons are at the top and repeated near the end.</span>
+</div>
+</div>
+<div class="note">This is a design sample, not a real shop. Messages go to the designer, Karan Joshi.</div>
+</div>
+</div>
+</div>
+</section>
+<section class="favorites" id="favorites">
+<div class="shell">
+<div class="section-head">
+<div class="section-copy reveal">
+<div class="section-kicker">Signature Highlights</div>
+<h2>Popular items customers notice first</h2>
+<p>Large pictures and short descriptions keep the page easy to browse on a phone.</p>
+</div>
+</div>
+<div class="fav-grid">
+<article class="fav-card reveal delay-1">
+<div class="fav-media">
+<img src="images/kachori.svg" alt="Dry Kachori" loading="lazy">
+<span class="fav-badge">Signature</span>
+</div>
+<div class="fav-body">
+<h3>Dry Kachori</h3>
+<p>Spiced, crisp and made to travel well.</p>
+</div>
+</article>
+<article class="fav-card reveal delay-2">
+<div class="fav-media">
+<img src="images/chavanu.svg" alt="Kathol Chavanu" loading="lazy">
+<span class="fav-badge">Farsan</span>
+</div>
+<div class="fav-body">
+<h3>Kathol Chavanu</h3>
+<p>A crunchy mix with plenty of colour and texture.</p>
+</div>
+</article>
+<article class="fav-card reveal delay-3">
+<div class="fav-media">
+<img src="images/samosa.svg" alt="Samosa" loading="lazy">
+<span class="fav-badge">Snack</span>
+</div>
+<div class="fav-body">
+<h3>Samosa</h3>
+<p>A familiar favourite with green and red chutney.</p>
+</div>
+</article>
+<article class="fav-card reveal delay-4">
+<div class="fav-media">
+<img src="images/sweet.svg" alt="Penda" loading="lazy">
+<span class="fav-badge">Sweet</span>
+</div>
+<div class="fav-body">
+<h3>Penda</h3>
+<p>A soft sweet for festive boxes.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section id="menu">
+<div class="shell">
+<div class="section-head">
+<div class="section-copy reveal">
+<div class="section-kicker">Categories</div>
+<h2>A menu that is easy to scan</h2>
+<p>Three groups: <strong>Farsan</strong>, <strong>Khakhra</strong> and <strong>Farali</strong>, with flavours listed together.</p>
+</div>
+</div>
+<div class="menu-board">
+<article class="menu-panel reveal delay-1">
+<div class="menu-panel-visual">
+<img src="images/kachori.svg" alt="Farsan" loading="lazy">
+<span>Farsan</span>
+</div>
+<h3>Farsan</h3>
+<p class="panel-sub">Everyday savouries, led by dry kachori.</p>
+<ul class="menu-list">
+<li>Masala Dry Kachori</li>
+<li>Dryfruit Kachori</li>
+<li>Mix Kathol Chavanu</li>
+<li>Tikha Gathiya</li>
+<li>Nylon Sev</li>
+</ul>
+</article>
+<article class="menu-panel reveal delay-2">
+<div class="menu-panel-visual">
+<img src="images/khakhra.svg" alt="Khakhra" loading="lazy">
+<span>Khakhra</span>
+</div>
+<h3>Khakhra</h3>
+<p class="panel-sub">Thin, crisp and good with tea.</p>
+<ul class="menu-list">
+<li>Jeera Khakhra</li>
+<li>Masala Khakhra</li>
+<li>Methi Khakhra</li>
+<li>Peri-Peri Khakhra</li>
+</ul>
+</article>
+<article class="menu-panel reveal delay-3">
+<div class="menu-panel-visual">
+<img src="images/wafers.svg" alt="Farali" loading="lazy">
+<span>Farali</span>
+</div>
+<h3>Farali</h3>
+<p class="panel-sub">Fasting-friendly snacks.</p>
+<ul class="menu-list">
+<li>Potato Wafers</li>
+<li>Banana Wafers</li>
+<li>Farali Chevdo</li>
+<li>Farali Sev</li>
+</ul>
+</article>
+</div>
+</div>
+</section>
+<section class="sunday" id="sunday">
+<div class="shell">
+<div class="section-head">
+<div class="section-copy reveal">
+<div class="section-kicker">Sunday Specials</div>
+<h2>Fresh batches for the weekend</h2>
+<p>A separate section for items that are made only on Sundays.</p>
+</div>
+</div>
+<div class="sunday-wrap">
+<div class="sunday-card reveal delay-1">
+<div class="special-grid">
+<div class="special-item">
+<strong>Nylon Khaman</strong>
+<span>Soft and airy.</span>
+</div>
+<div class="special-item">
+<strong>Vatidal Khaman</strong>
+<span>A more textured khaman.</span>
+</div>
+<div class="special-item">
+<strong>Khandvi</strong>
+<span>Rolled thin and tempered.</span>
+</div>
+<div class="special-item">
+<strong>Sev-Khamani</strong>
+<span>Crumbled, topped with sev.</span>
+</div>
+<div class="special-item">
+<strong>Patra</strong>
+<span>Spiced colocasia leaf rolls.</span>
+</div>
+<div class="special-item">
+<strong>Sandwich Dhokla</strong>
+<span>Layered with green chutney.</span>
+</div>
+</div>
+<div class="sunday-note">Sample items shown to demonstrate the layout.</div>
+<div class="season-note">A real shop could use this space to announce festive and seasonal specials.</div>
+</div>
+<div class="proof-panel reveal delay-2">
+<div class="proof-copy">
+<div>
+<strong>Menu Card</strong>
+<span>A printable card designed to match the website.</span>
+</div>
+<div class="proof-pill">Sample</div>
+</div>
+<img src="images/menu.svg" alt="Sample menu card" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section id="contact">
+<div class="shell">
+<div class="section-head">
+<div class="section-copy reveal">
+<div class="section-kicker">Get in Touch</div>
+<h2>Contact the designer</h2>
+<p>The shop is fictional, but the contact details are real: they reach Karan Joshi, who designed and built this page.</p>
+</div>
+</div>
+<div class="contact-grid">
+<div class="contact-card reveal delay-1">
+<div class="detail-list">
+<div class="detail">
+<div class="detail-icon">J</div>
+<div>
+<h3>Designed by</h3>
+<p>Karan Joshi</p>
+</div>
+</div>
+<div class="detail">
+<div class="detail-icon">P</div>
+<div>
+<h3>Phone / WhatsApp</h3>
+<a href="tel:+918668797575">+91 86687 97575</a>
+</div>
+</div>
+<div class="detail">
+<div class="detail-icon">E</div>
+<div>
+<h3>Email</h3>
+<a href="mailto:karanakdm@gmail.com">karanakdm@gmail.com</a>
+</div>
+</div>
+<div class="detail">
+<div class="detail-icon">A</div>
+<div>
+<h3>Area</h3>
+<p>Sargasan, Gandhinagar 382421</p>
+</div>
+</div>
+</div>
+<div class="cta-actions">
+<a class="btn-primary" href="https://wa.me/918668797575?text=Hello%20Karan%2C%20I%20saw%20your%20Joshiji%20Namkeen%20sample%20website." target="_blank" rel="noreferrer">WhatsApp</a>
+<a class="btn-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Sargasan%2C+Gandhinagar+382421" target="_blank" rel="noreferrer">Open in Google Maps</a>
+</div>
+</div>
+<div class="cta-card reveal delay-2">
+<div>
+<h3>Want a page like this?</h3>
+<p>This sample shows what a local shop can put online without any complicated setup.</p>
+</div>
+<ul class="cta-list">
+<li>Menu grouped into clear categories.</li>
+<li>One-tap WhatsApp, call and map links.</li>
+<li>Designed for phones first.</li>
+<li>A single fast page, free to host.</li>
+</ul>
+<div class="cta-actions">
+<a class="btn-outline" href="#top">Back to Top</a>
+<a class="btn-secondary" href="https://thekaranjoshi.github.io" target="_blank" rel="noreferrer">See my portfolio</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="shell">
+<div class="footer-card">
+<div><strong>Joshiji Namkeen</strong> · Sample website, not a real shop</div>
+<div>Designed by <a href="https://thekaranjoshi.github.io">Karan Joshi</a> · <span id="year"></span></div>
+</div>
+</div>
+</footer>
+<script>
+    const siteNav = document.getElementById("siteNav");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileClose = document.getElementById("mobileClose");
+    const mobileLinks = mobileMenu.querySelectorAll("a[href^='#']");
+
+    const syncNav = () => {
+      siteNav.classList.toggle("scrolled", window.scrollY > 8);
+    };
+
+    const openMenu = () => {
+      mobileMenu.classList.add("open");
+      mobileMenu.setAttribute("aria-hidden", "false");
+      menuToggle.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+    };
+
+    const closeMenu = () => {
+      mobileMenu.classList.remove("open");
+      mobileMenu.setAttribute("aria-hidden", "true");
+      menuToggle.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    };
+
+    menuToggle.addEventListener("click", openMenu);
+    mobileClose.addEventListener("click", closeMenu);
+    mobileLinks.forEach((link) => link.addEventListener("click", closeMenu));
+    window.addEventListener("scroll", syncNav, { passive: true });
+    syncNav();
+
+    const revealItems = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    revealItems.forEach((item) => observer.observe(item));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
