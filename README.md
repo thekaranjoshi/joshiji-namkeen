@@ -1,6 +1,6 @@
 # Joshiji Namkeen: sample shop website
 
-**Live:** https://thekaranjoshi.github.io/joshiji-namkeen/
+**Live demo:** https://thekaranjoshi.github.io/joshiji-namkeen/
 
 A single-page website for a fictional Gujarati farsan shop, showing what a small food business can put online.
 
